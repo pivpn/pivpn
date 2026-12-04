@@ -2136,7 +2136,7 @@ you need to customize them, choose Yes.
 * UDP or TCP protocol: UDP
 * Custom search domain for the DNS field: None
 * Modern features or best compatibility: Modern features \
-(256 bit certificate + additional TLS encryption)" "${r}" "${c}"; then
+(384 bit certificate + additional TLS encryption)" "${r}" "${c}"; then
       CUSTOMIZE=1
     else
       CUSTOMIZE=0
@@ -2790,7 +2790,7 @@ askEncryption() {
       echo "::: Using OpenVPN 2.5 features"
 
       if [[ -z "${pivpnENCRYPT}" ]]; then
-        pivpnENCRYPT=256
+        pivpnENCRYPT=384
       fi
 
       if [[ "${pivpnENCRYPT}" -eq 256 ]] \
@@ -2806,7 +2806,7 @@ askEncryption() {
       echo "::: Using traditional OpenVPN configuration"
 
       if [[ -z "${pivpnENCRYPT}" ]]; then
-        pivpnENCRYPT=2048
+        pivpnENCRYPT=3072
       fi
 
       if [[ "${pivpnENCRYPT}" -eq 2048 ]] \
@@ -2840,7 +2840,7 @@ askEncryption() {
   if [[ "${CUSTOMIZE}" -eq 0 ]]; then
     if [[ "${VPN}" == "openvpn" ]]; then
       TWO_POINT_FIVE=1
-      pivpnENCRYPT=256
+      pivpnENCRYPT=384
 
       {
         echo "TWO_POINT_FIVE=${TWO_POINT_FIVE}"
@@ -2874,12 +2874,10 @@ compatibility." \
 (press space to select):
 This is a certificate that will be generated on your system. \
 The larger the certificate, the more time this will take. \
-For most applications, it is recommended to use 256 bits. \
-You can increase the number of bits if you care about, however, consider \
-that 256 bits are already as secure as 3072 bit RSA." "${r}" "${c}" 3 \
-      "256" "Use a 256-bit certificate (recommended level)" ON \
-      "384" "Use a 384-bit certificate" OFF \
-      "521" "Use a 521-bit certificate (paranoid level)" OFF \
+For most applications, it is recommended to use 384 bits." "${r}" "${c}" 3 \
+      "256" "Use a 256-bit certificate" OFF \
+      "384" "Use a 384-bit certificate (recommended level)" ON \
+      "521" "Use a 521-bit certificate" OFF \
       3>&1 1>&2 2>&3)"
   else
     TWO_POINT_FIVE=0
@@ -2890,12 +2888,10 @@ that 256 bits are already as secure as 3072 bit RSA." "${r}" "${c}" 3 \
 (press space to select):
 This is a certificate that will be generated on your system. \
 The larger the certificate, the more time this will take. \
-For most applications, it is recommended to use 2048 bits. \
-If you are paranoid about ... things... \
-then grab a cup of joe and pick 4096 bits." "${r}" "${c}" 3 \
-      "2048" "Use a 2048-bit certificate (recommended level)" ON \
-      "3072" "Use a 3072-bit certificate " OFF \
-      "4096" "Use a 4096-bit certificate (paranoid level)" OFF \
+For most applications, it is recommended to use 3072 bits." "${r}" "${c}" 3 \
+      "2048" "Use a 2048-bit certificate " OFF \
+      "3072" "Use a 3072-bit certificate (recommended level)" ON \
+      "4096" "Use a 4096-bit certificate" OFF \
       3>&1 1>&2 2>&3)"
   fi
 
