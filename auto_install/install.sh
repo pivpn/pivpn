@@ -2448,10 +2448,10 @@ askClientDNS() {
       unset pivpnDNS2
     elif [[ -z "${pivpnDNS1}" ]] \
       && [[ -z "${pivpnDNS2}" ]]; then
-      pivpnDNS1="9.9.9.9"
-      pivpnDNS2="149.112.112.112"
+      pivpnDNS1="1.1.1.1"
+      pivpnDNS2="1.0.0.1"
       echo -n "::: No DNS provider specified, "
-      echo "using Quad9 DNS (${pivpnDNS1} ${pivpnDNS2})"
+      echo "using Cloudflare DNS (${pivpnDNS1} ${pivpnDNS2})"
     fi
 
     local INVALID_DNS_SETTINGS=0
@@ -2506,13 +2506,13 @@ In case you have a local resolver running, i.e. unbound, select \
 \"PiVPN-is-local-DNS\" and make sure your resolver is listening on \
 \"${vpnGw}\", allowing requests from \
 \"${pivpnNET}/${subnetClass}\"." "${r}" "${c}" 6)
-  DNSChooseOptions=(Quad9 "" on
+  DNSChooseOptions=(Quad9 "" off
     OpenDNS "" off
     Level3 "" off
     DNS.WATCH "" off
     Norton "" off
     FamilyShield "" off
-    CloudFlare "" off
+    CloudFlare "" on
     Google "" off
     PiVPN-is-local-DNS "" off
     Custom "" off)
