@@ -3804,8 +3804,7 @@ confUnattendedUpgrades() {
         if ! grep -q "\"o=${PLAT},n=bullseye\";" \
           "${aptConfDir}/50unattended-upgrades"; then
           local sed_pattern
-          sed_pattern=" {/a\"o=${PLAT},n=bullseye\";"
-          sed_pattern="${sed_pattern} {/a\"o=${PLAT},n=bullseye\";"
+          sed_pattern=" {/a\"o=${PLAT},n=bullseye\";\n}"
           ${SUDO} sed -i "${sed_pattern}" "${aptConfDir}/50unattended-upgrades"
         fi
       fi
