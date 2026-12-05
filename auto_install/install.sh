@@ -3827,7 +3827,7 @@ confUnattendedUpgrades() {
     unzip -qd "${down_dir}" "${down_dir}/master.zip"
 
     (
-      cd "${down_dir}/apk-autoupdate-master" || exi
+      cd "${down_dir}/apk-autoupdate-master" || exit 1
 
       ## personalize binaries
       sed -i -E -e 's/^(prefix\s*:=).*/\1 \/usr/' Makefile
