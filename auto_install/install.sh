@@ -42,7 +42,7 @@ CHECK_PKG_INSTALLED='dpkg-query -s'
 BASE_DEPS=(git tar curl grep bind9-dnsutils grepcidr whiptail net-tools)
 BASE_DEPS+=(bsdmainutils bash-completion)
 
-BASE_DEPS_ALPINE=(git grep bind-tools newt net-tools bash-completion coreutils)
+BASE_DEPS_ALPINE=(git grep bind-tools newt net-tools bash-completion)
 BASE_DEPS_ALPINE+=(openssl util-linux openrc iptables ip6tables coreutils sed)
 BASE_DEPS_ALPINE+=(perl libqrencode-tools)
 
