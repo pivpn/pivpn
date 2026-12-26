@@ -485,7 +485,7 @@ spinner() {
   local delay=0.50
   local spinstr='/-\|'
 
-  while ps a | awk '{print $1}' | grep -q "${pid}"; do
+  while ps -p "${pid}" > /dev/null; do
     local temp="${spinstr#?}"
     printf " [%c]  " "${spinstr}"
     local spinstr="${temp}${spinstr%"$temp"}"
